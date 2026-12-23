@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enamorados 💕</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rosa: #f7a8c4;
+      --coral: #f7a08a;
+      --durazno: #fbd3b6;
+      --verde: #4f7a5a;
+      --blanco: #fffaf7;
+      --texto: #3a2a2f;
+      --sombra: 0 10px 30px rgba(0,0,0,.12);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      color: var(--texto);
+      background: linear-gradient(120deg, #f7a8c4, #f7a08a 50%, #fbd3b6);
+      min-height: 100vh;
+      background-attachment: fixed;
+    }
+    /* BARRA SUPERIOR */
+    .barra-superior {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: rgba(255, 250, 247, 0.75);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    .dedicatoria {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      color: var(--verde);
+      font-weight: 700;
+    }
+    .menu { display: flex; gap: .5rem; flex-wrap: wrap; }
+    .menu button {
+      font-family: 'Poppins', sans-serif;
+      background: var(--blanco);
+      border: none;
+      padding: .55rem 1rem;
+      border-radius: 6px;
+      color: var(--texto);
+      font-size: .85rem;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      transition: all .2s;
+    }
+    .menu button:hover {
+      background: var(--verde);
+      color: var(--blanco);
+      transform: translateY(-2px);
+    }
+    /* HERO */
+    .hero {
+      text-align: center;
+      color: var(--blanco);
+      padding: 4rem 1rem 2rem;
+    }
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 6rem);
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-shadow: 0 4px 20px rgba(0,0,0,.15);
+    }
+    .subtitulo {
+      font-size: 1rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: .5rem;
+      opacity: .95;
+    }
+    .contadores {
+      display: flex;
+      justify-content: center;
+      gap: 3rem;
+      margin-top: 2rem;
+      flex-wrap: wrap;
+    }
+    .contador {
+      background: rgba(255,255,255,.2);
+      border: 1px solid rgba(255,255,255,.4);
+      border-radius: 16px;
+      padding: 1rem 2rem;
+      min-width: 150px;
+    }
+    .contador span {
+      display: block;
+      font-size: 2.4rem;
+      font-weight: 700;
+      font-family: 'Cormorant Garamond', serif;
+    }
+    .contador small {
+      font-size: .8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    /* GALERÍA */
+    .galeria {
+      max-width: 1000px;
+      margin: 2rem auto 4rem;
+      padding: 0 1rem;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .foto {
+      border-radius: 18px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--sombra);
+      background: rgba(255,255,255,.3);
+      border: 2px solid rgba(255,255,255,.4);
+      transition: transform .3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 600;
+    }
+    .foto:hover { transform: scale(1.02); }
+    .foto img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    /* MODALES */
+    .overlay {
+      position: fixed; inset: 0;
+      background: rgba(40, 20, 30, .5);
+      backdrop-filter: blur(4px);
+      display: none;
+      z-index: 50;
+    }
+    .overlay.activo { display: block; }
+    .modal {
+      position: fixed;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(.95);
+      width: min(900px, 92vw);
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--blanco);
+      border-radius: 20px;
+      padding: 2rem;
+      box-shadow: 0 20px 60px rgba(0,0,0,.3);
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: all .25s ease;
+    }
+    .modal.abierto {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .modal h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.2rem;
+      color: var(--verde);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    .cerrar {
+      position: absolute;
+      top: 1rem; right: 1.2rem;
+      background: none;
+      border: none;
+      font-size: 2rem;
+      color: var(--verde);
+      cursor: pointer;
+    }
+    /* PELÍCULAS */
+    .buscador-wrap { margin-bottom: 1rem; text-align: center; }
+    #buscadorPelis {
+      width: min(400px, 100%);
+      padding: .6rem 1rem;
+      border-radius: 30px;
+      border: 1px solid #ddd;
+      outline: none;
+      font-family: 'Poppins', sans-serif;
+    }
+    .lista-peliculas {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: .8rem;
+    }
+    .peli {
+      background: #fff;
+      border: 1px solid #f0e0e5;
+      border-radius: 12px;
+      padding: .8rem 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+    }
+    .peli-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: .5rem;
+    }
+    .peli-titulo { font-weight: 600; font-size: .95rem; }
+    .peli-anio { font-size: .8rem; color: #999; }
+    .corazon { font-size: 1.2rem; }
+    .estrellas-linea {
+      display: flex;
+      justify-content: space-between;
+      font-size: .8rem;
+      color: #666;
+    }
+    .estrellas { color: #e6a817; letter-spacing: 1px; }
+    /* POEMAS */
+    .poemas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    .poema-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.2rem;
+      border: 1px solid #f0e0e5;
+      box-shadow: 0 4px 12px rgba(0,0,0,.05);
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+    .poema-bloqueado {
+      filter: blur(4px);
+      user-select: none;
+      opacity: .6;
+      text-align: center;
+    }
+    .subtitulo-modal {
+      font-family: 'Cormorant Garamond', serif;
+      color: var(--verde);
+      font-size: 1.5rem;
+      margin: 1rem 0 .8rem;
+      text-align: center;
+    }
+    /* TRIVIAS */
+    .trivia {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.2rem;
+      border: 1px solid #f0e0e5;
+      margin-bottom: 1rem;
+    }
+    .trivia h4 { margin-bottom: .6rem; font-size: 1rem; }
+    .opciones { display: flex; flex-direction: column; gap: .4rem; }
+    .opciones button {
+      text-align: left;
+      padding: .5rem .8rem;
+      border-radius: 8px;
+      border: 1px solid #eee;
+      background: #fafafa;
+      cursor: pointer;
+      font-family: 'Poppins', sans-serif;
+      transition: all .2s;
+    }
+    .opciones button:hover { background: #f7e6ec; }
+    .opciones button.correcta { background: #d4f5dc; border-color: #4f7a5a; }
+    .opciones button.incorrecta { background: #f9d6d6; border-color: #c04b4b; }
+    .trivia-resuelta { background: #f2fbf4; border-color: #a9d9b5; }
+    /* LISTAS SIMPLES */
+    .lista-simple { display: flex; flex-direction: column; gap: .8rem; }
+    .item-simple {
+      background: #fff;
+      border: 1px solid #f0e0e5;
+      border-radius: 12px;
+      padding: 1rem;
+      box-shadow: 0 3px 10px rgba(0,0,0,.04);
+    }
+    .item-simple h4 { color: var(--verde); margin-bottom: .3rem; }
+    .item-simple p { font-size: .9rem; color: #555; white-space: pre-line; }
+    /* VIDEOS */
+    .videos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .video-card {
+      background: #fff;
+      border: 1px solid #f0e0e5;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,.05);
+    }
+    .video-card iframe {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: none;
+      display: block;
+      background: #000;
+    }
+    .video-info { padding: .8rem 1rem; }
+    .video-info h4 { color: var(--verde); font-size: 1rem; margin-bottom: .2rem; }
+    .video-info p { font-size: .85rem; color: #666; }
+    .nota { text-align: center; font-size: .9rem; color: #666; margin-bottom: 1rem; }
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .galeria { grid-template-columns: 1fr; }
+      .barra-superior { justify-content: center; }
+      .contadores { gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRA SUPERIOR -->
+  <header class="barra-superior">
+    <div class="dedicatoria" id="dedicatoria"></div>
+    <nav class="menu">
+      <button data-modal="peliculas">Películas</button>
+      <button data-modal="poemas">Poemas</button>
+      <button data-modal="trivias">Trivias</button>
+      <button data-modal="recuerdos">Recuerdos</button>
+      <button data-modal="canciones">Canciones</button>
+      <button data-modal="videos">Videos</button>
+      <button data-modal="otros">Otros</button>
+    </nav>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1 id="tituloPrincipal">Enamorados</h1>
+    <p class="subtitulo">Mauricio &amp; Ariadna</p>
+    <div class="contadores">
+      <div class="contador">
+        <span id="diasRelacion">--</span>
+        <small>días de relación</small>
+      </div>
+      <div class="contador">
+        <span id="cumpleJuntos">--</span>
+        <small>cumpleaños juntos</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- GALERÍA DE FOTOS -->
+  <main class="galeria" id="galeria"></main>
+
+  <!-- FONDO OSCURO DE MODALES -->
+  <div class="overlay" id="overlay"></div>
+
+  <!-- MODAL PELÍCULAS -->
+  <div class="modal" id="modal-peliculas">
+    <button class="cerrar">&times;</button>
+    <h2>Películas</h2>
+    <div class="buscador-wrap">
+      <input type="text" id="buscadorPelis" placeholder="Buscar película...">
+    </div>
+    <div class="lista-peliculas" id="listaPeliculas"></div>
+  </div>
+
+  <!-- MODAL POEMAS -->
+  <div class="modal" id="modal-poemas">
+    <button class="cerrar">&times;</button>
+    <h2>Poemas</h2>
+    <div id="poemasLibres" class="poemas-grid"></div>
+    <h3 class="subtitulo-modal">Poemas desbloqueables</h3>
+    <div id="poemasBloqueados" class="poemas-grid"></div>
+  </div>
+
+  <!-- MODAL TRIVIAS -->
+  <div class="modal" id="modal-trivias">
+    <button class="cerrar">&times;</button>
+    <h2>Trivias</h2>
+    <p class="nota">Responde bien y desbloquea un poema secreto 💌</p>
+    <div id="listaTrivias"></div>
+  </div>
+
+  <!-- MODAL RECUERDOS -->
+  <div class="modal" id="modal-recuerdos">
+    <button class="cerrar">&times;</button>
+    <h2>Recuerdos</h2>
+    <div id="listaRecuerdos" class="lista-simple"></div>
+  </div>
+
+  <!-- MODAL CANCIONES -->
+  <div class="modal" id="modal-canciones">
+    <button class="cerrar">&times;</button>
+    <h2>Canciones</h2>
+    <div id="listaCanciones" class="lista-simple"></div>
+  </div>
+
+  <!-- MODAL VIDEOS -->
+  <div class="modal" id="modal-videos">
+    <button class="cerrar">&times;</button>
+    <h2>Videos</h2>
+    <div id="listaVideos" class="videos-grid"></div>
+  </div>
+
+  <!-- MODAL OTROS -->
+  <div class="modal" id="modal-otros">
+    <button class="cerrar">&times;</button>
+    <h2>Otros</h2>
+    <div id="listaOtros" class="lista-simple"></div>
+  </div>
+
+  <script>
+    // =====================================================
+    //   ZONA EDITABLE — CAMBIA AQUÍ TUS DATOS
+    // =====================================================
+    const contenido = {
+      dedicatoria: "De Mauricio para Ariadna",
+      titulo: "Enamorados",
+
+      // Fechas (AAAA-MM-DD)
+      fechaInicio: "2024-02-14",
+      cumpleMauricio: "1998-05-10",
+      cumpleAriadna: "1999-08-22",
+
+      // Fotos de prueba (reemplázalas luego por "fotos/1.jpg", etc.)
+      fotos: [
+        "https://picsum.photos/600/400?random=1",
+        "https://picsum.photos/600/400?random=2",
+        "https://picsum.photos/600/400?random=3",
+        "https://picsum.photos/600/400?random=4"
+      ],
+
+      // Películas (agrega hasta 100)
+      peliculas: [
+        { titulo: "Orgullo y Prejuicio", anio: 2005, mauricio: 5, ariadna: 4, favorita: true },
+        { titulo: "Interstellar", anio: 2014, mauricio: 5, ariadna: 5, favorita: false },
+        { titulo: "La La Land", anio: 2016, mauricio: 4, ariadna: 5, favorita: true }
+      ],
+
+      // Poemas libres (siempre visibles)
+      poemasLibres: [
+        { titulo: "Poema 1", texto: "Texto del primer poema..." },
+        { titulo: "Poema 2", texto: "Texto del segundo poema..." },
+        { titulo: "Poema 3", texto: "Texto del tercer poema..." },
+        { titulo: "Poema 4", texto: "Texto del cuarto poema..." }
+      ],
+
+      // Poemas bloqueados (se desbloquean con trivia)
+      poemasBloqueados: [
+        { id: "p5", titulo: "Poema secreto 1", texto: "Texto secreto 1..." },
+        { id: "p6", titulo: "Poema secreto 2", texto: "Texto secreto 2..." }
+      ],
+
+      // Trivias (cada una desbloquea un poema por id)
+      trivias: [
+        {
+          pregunta: "¿Dónde fue nuestra primera cita?",
+          opciones: ["Cine", "Café", "Parque"],
+          correcta: 1,
+          desbloquea: "p5"
+        },
+        {
+          pregunta: "¿Qué película vimos primero juntos?",
+          opciones: ["Titanic", "Interstellar", "Orgullo y Prejuicio"],
+          correcta: 2,
+          desbloquea: "p6"
+        }
+      ],
+
+      // Recuerdos individuales
+      recuerdos: [
+        { titulo: "Nuestro primer viaje", texto: "Un día inolvidable..." }
+      ],
+
+      // Canciones individuales
+      canciones: [
+        { titulo: "Nuestra canción", texto: "Artista - Canción" }
+      ],
+
+      // Videos de YouTube (pega el enlace normal, youtu.be o Shorts)
+      videos: [],
+
+      // Otros individuales
+      otros: [
+        { titulo: "Algo especial", texto: "Detalle..." }
+      ]
+    };
+    // =====================================================
+    //   FIN DE ZONA EDITABLE
+    // =====================================================
+
+    // ---------- TEXTOS ----------
+    document.getElementById("dedicatoria").textContent = contenido.dedicatoria;
+    document.getElementById("tituloPrincipal").textContent = contenido.titulo;
+
+    // ---------- CONTADORES ----------
+    const inicio = new Date(contenido.fechaInicio);
+    const hoy = new Date();
+    const dias = Math.floor((hoy - inicio) / (1000 * 60 * 60 * 24));
+    document.getElementById("diasRelacion").textContent = dias;
+
+    function añosCumplidos(fecha) {
+      const nac = new Date(fecha);
+      let a = hoy.getFullYear() - nac.getFullYear();
+      const m = hoy.getMonth() - nac.getMonth();
+      if (m < 0 || (m === 0 && hoy.getDate() < nac.getDate())) a--;
+      return a;
+    }
+    document.getElementById("cumpleJuntos").textContent =
+      añosCumplidos(contenido.cumpleMauricio) + añosCumplidos(contenido.cumpleAriadna);
+
+    // ---------- GALERÍA ----------
+    const galeria = document.getElementById("galeria");
+    contenido.fotos.forEach((src, i) => {
+      const d = document.createElement("div");
+      d.className = "foto";
+      d.innerHTML = `<img src="${src}" alt="Foto ${i+1}" onerror="this.parentElement.textContent='Foto ${i+1}'">`;
+      galeria.appendChild(d);
+    });
+
+    // ---------- MODALES ----------
+    const overlay = document.getElementById("overlay");
+    document.querySelectorAll(".menu button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const id = "modal-" + btn.dataset.modal;
+        const modal = document.getElementById(id);
+        if (!modal) return;
+        overlay.classList.add("activo");
+        modal.classList.add("abierto");
+      });
+    });
+    overlay.addEventListener("click", cerrarTodo);
+    document.querySelectorAll(".cerrar").forEach(b => b.addEventListener("click", cerrarTodo));
+    function cerrarTodo() {
+      overlay.classList.remove("activo");
+      document.querySelectorAll(".modal").forEach(m => m.classList.remove("abierto"));
+    }
+
+    // ---------- PELÍCULAS ----------
+    function pintarPeliculas(filtro = "") {
+      const cont = document.getElementById("listaPeliculas");
+      cont.innerHTML = "";
+      contenido.peliculas
+        .filter(p => p.titulo.toLowerCase().includes(filtro.toLowerCase()))
+        .forEach(p => {
+          const starsM = "★".repeat(p.mauricio) + "☆".repeat(5 - p.mauricio);
+          const starsA = "★".repeat(p.ariadna) + "☆".repeat(5 - p.ariadna);
+          const div = document.createElement("div");
+          div.className = "peli";
+          div.innerHTML = `
+            <div class="peli-top">
+              <span class="peli-titulo">${p.titulo} <span class="peli-anio">(${p.anio})</span></span>
+              <span class="corazon">${p.favorita ? "❤️" : "🤍"}</span>
+            </div>
+            <div class="estrellas-linea"><span>Mauricio</span><span class="estrellas">${starsM}</span></div>
+            <div class="estrellas-linea"><span>Ariadna</span><span class="estrellas">${starsA}</span></div>
+          `;
+          cont.appendChild(div);
+        });
+    }
+    pintarPeliculas();
+    document.getElementById("buscadorPelis").addEventListener("input", e => pintarPeliculas(e.target.value));
+
+    // ---------- POEMAS + TRIVIAS ----------
+    function desbloqueados() {
+      return JSON.parse(localStorage.getItem("poemasDesbloqueados") || "[]");
+    }
+    function guardarDesbloqueo(id) {
+      const arr = desbloqueados();
+      if (!arr.includes(id)) { arr.push(id); localStorage.setItem("poemasDesbloqueados", JSON.stringify(arr)); }
+    }
+
+    function pintarPoemas() {
+      const libres = document.getElementById("poemasLibres");
+      libres.innerHTML = "";
+      contenido.poemasLibres.forEach(p => {
+        const d = document.createElement("div");
+        d.className = "poema-card";
+        d.innerHTML = `<strong>${p.titulo}</strong><br><br>${p.texto}`;
+        libres.appendChild(d);
+      });
+
+      const bloqueados = document.getElementById("poemasBloqueados");
+      bloqueados.innerHTML = "";
+      const desb = desbloqueados();
+      contenido.poemasBloqueados.forEach(p => {
+        const d = document.createElement("div");
+        if (desb.includes(p.id)) {
+          d.className = "poema-card";
+          d.innerHTML = `<strong>${p.titulo}</strong><br><br>${p.texto}`;
+        } else {
+          d.className = "poema-card poema-bloqueado";
+          d.innerHTML = `🔒 ${p.titulo}<br><small>Responde una trivia para desbloquear</small>`;
+        }
+        bloqueados.appendChild(d);
+      });
+    }
+    pintarPoemas();
+
+    function pintarTrivias() {
+      const cont = document.getElementById("listaTrivias");
+      cont.innerHTML = "";
+      contenido.trivias.forEach(t => {
+        const div = document.createElement("div");
+        div.className = "trivia";
+        div.innerHTML = `<h4>${t.pregunta}</h4>`;
+        const ops = document.createElement("div");
+        ops.className = "opciones";
+        t.opciones.forEach((op, i) => {
+          const b = document.createElement("button");
+          b.textContent = op;
+          b.addEventListener("click", () => {
+            if (i === t.correcta) {
+              b.classList.add("correcta");
+              div.classList.add("trivia-resuelta");
+              guardarDesbloqueo(t.desbloquea);
+              pintarPoemas();
+            } else {
+              b.classList.add("incorrecta");
+            }
+          });
+          ops.appendChild(b);
+        });
+        div.appendChild(ops);
+        cont.appendChild(div);
+      });
+    }
+    pintarTrivias();
+
+    // ---------- LISTAS SIMPLES ----------
+    function pintarLista(idCont, arr) {
+      const cont = document.getElementById(idCont);
+      cont.innerHTML = "";
+      arr.forEach(item => {
+        const d = document.createElement("div");
+        d.className = "item-simple";
+        d.innerHTML = `<h4>${item.titulo}</h4><p>${item.texto}</p>`;
+        cont.appendChild(d);
+      });
+    }
+    pintarLista("listaRecuerdos", contenido.recuerdos);
+    pintarLista("listaCanciones", contenido.canciones);
+    pintarLista("listaOtros", contenido.otros);
+
+    // ---------- VIDEOS (YouTube) ----------
+    function convertirEnlaceVideo(url) {
+      if (!url) return "";
+      let m = url.match(/[?&]v=([^&]+)/);
+      if (m) return `https://www.youtube.com/embed/${m[1]}`;
+      m = url.match(/youtu\.be\/([^?&]+)/);
+      if (m) return `https://www.youtube.com/embed/${m[1]}`;
+      m = url.match(/\/shorts\/([^?&]+)/);
+      if (m) return `https://www.youtube.com/embed/${m[1]}`;
+      return url;
+    }
+    function pintarVideos() {
+      const cont = document.getElementById("listaVideos");
+      cont.innerHTML = "";
+      (contenido.videos || []).forEach(v => {
+        const div = document.createElement("div");
+        div.className = "video-card";
+        div.innerHTML = `
+          <iframe src="${convertirEnlaceVideo(v.url)}" allowfullscreen loading="lazy"></iframe>
+          <div class="video-info">
+            <h4>${v.titulo}</h4>
+            <p>${v.descripcion || ""}</p>
+          </div>
+        `;
+        cont.appendChild(div);
+      });
+    }
+    pintarVideos();
+  </script>
+</body>
+</html>
